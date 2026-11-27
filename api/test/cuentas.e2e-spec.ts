@@ -132,6 +132,25 @@ describe('API /cuentas', () => {
       });
     });
 
+    it.each([
+      ['text/plain', '{"codigo":"1107","nombre":"Texto"}'],
+      ['application/json', '["1107"]'],
+    ])(
+      'rechaza un cuerpo %s que no es un objeto JSON',
+      async (tipo, cuerpo) => {
+        const { body } = await api()
+          .post('/cuentas')
+          .set('Content-Type', tipo)
+          .send(cuerpo)
+          .expect(400);
+
+        expect(body).toEqual({
+          error: 'SOLICITUD_INVALIDA',
+          mensaje: 'El cuerpo debe ser un objeto JSON con codigo y nombre',
+        });
+      },
+    );
+
     it('responde una ruta inexistente con la forma del contrato', async () => {
       const { body } = await api().get('/no-existe').expect(404);
 

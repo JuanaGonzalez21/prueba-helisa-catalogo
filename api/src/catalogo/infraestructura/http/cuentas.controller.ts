@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -51,10 +52,14 @@ export class CuentasController {
  * rules stay in the domain; this only guarantees the expected types.
  */
 function leerDatosCuenta(cuerpo: unknown): DatosCuenta {
-  const { codigo, nombre, naturaleza } = (cuerpo ?? {}) as Record<
-    string,
-    unknown
-  >;
+  // Without a JSON object (text/plain, arrays, empty body) blaming a field
+  // would mislead; it is a transport error, not a domain one.
+  if (typeof cuerpo !== 'object' || cuerpo === null || Array.isArray(cuerpo)) {
+    throw new BadRequestException(
+      'El cuerpo debe ser un objeto JSON con codigo y nombre',
+    );
+  }
+  const { codigo, nombre, naturaleza } = cuerpo as Record<string, unknown>;
 
   if (typeof codigo !== 'string') {
     throw new ErrorDominio(
