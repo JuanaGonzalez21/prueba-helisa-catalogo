@@ -69,6 +69,21 @@ describe('Cuenta', () => {
     },
   );
 
+  it('rechaza naturaleza null en una cuenta que no es clase', () => {
+    expect(() =>
+      Cuenta.crear({ codigo: '1106', nombre: 'Caja nueva', naturaleza: null }),
+    ).toThrow(expect.objectContaining({ error: 'NATURALEZA_NO_PERMITIDA' }));
+  });
+
+  it.each([null, 7, ['DEBITO']])(
+    'rechaza la naturaleza %j en una clase',
+    (naturaleza) => {
+      expect(() =>
+        Cuenta.crear({ codigo: '3', nombre: 'Patrimonio', naturaleza }),
+      ).toThrow(expect.objectContaining({ error: 'NATURALEZA_INVALIDA' }));
+    },
+  );
+
   it('rechaza un código inválido', () => {
     expect(() => Cuenta.crear({ codigo: '123', nombre: 'X' })).toThrow(
       expect.objectContaining({ error: 'CODIGO_INVALIDO' }),

@@ -89,6 +89,14 @@ describe('API /cuentas', () => {
         'NATURALEZA_NO_PERMITIDA',
       ],
       [{ codigo: '3', nombre: 'Patrimonio', naturaleza: 7 }, 'NATURALEZA_INVALIDA'],
+      [
+        { codigo: '3', nombre: 'Patrimonio', naturaleza: null },
+        'NATURALEZA_INVALIDA',
+      ],
+      [
+        { codigo: '1106', nombre: 'Caja nueva', naturaleza: null },
+        'NATURALEZA_NO_PERMITIDA',
+      ],
     ])('responde 400 para %j', async (cuerpo, error) => {
       const { body } = await api().post('/cuentas').send(cuerpo).expect(400);
 

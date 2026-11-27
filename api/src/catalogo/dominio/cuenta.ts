@@ -5,7 +5,8 @@ import { type Naturaleza, validarNaturaleza } from './naturaleza.js';
 export interface DatosCuenta {
   codigo: string;
   nombre: string;
-  naturaleza?: string;
+  /** Raw input: any value other than undefined counts as "sent". */
+  naturaleza?: unknown;
 }
 
 export class Cuenta {
@@ -39,7 +40,7 @@ export class Cuenta {
 
   private static validarNaturalezaSegunNivel(
     codigo: CodigoCuenta,
-    naturaleza: string | undefined,
+    naturaleza: unknown,
   ): Naturaleza | null {
     if (codigo.nivel !== 'CLASE') {
       if (naturaleza !== undefined) {

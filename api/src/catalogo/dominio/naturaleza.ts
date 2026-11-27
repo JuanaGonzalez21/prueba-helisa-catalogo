@@ -4,11 +4,14 @@ export const NATURALEZAS = ['DEBITO', 'CREDITO'] as const;
 
 export type Naturaleza = (typeof NATURALEZAS)[number];
 
-export function validarNaturaleza(valor: string): Naturaleza {
-  if (!(NATURALEZAS as readonly string[]).includes(valor)) {
+export function validarNaturaleza(valor: unknown): Naturaleza {
+  if (
+    typeof valor !== 'string' ||
+    !(NATURALEZAS as readonly string[]).includes(valor)
+  ) {
     throw new ErrorDominio(
       'NATURALEZA_INVALIDA',
-      `La naturaleza "${valor}" debe ser DEBITO o CREDITO`,
+      `La naturaleza ${JSON.stringify(valor)} debe ser DEBITO o CREDITO`,
       'naturaleza',
     );
   }

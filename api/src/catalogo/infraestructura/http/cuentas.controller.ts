@@ -75,15 +75,9 @@ function leerDatosCuenta(cuerpo: unknown): DatosCuenta {
       'nombre',
     );
   }
-  if (naturaleza != null && typeof naturaleza !== 'string') {
-    throw new ErrorDominio(
-      'NATURALEZA_INVALIDA',
-      'La naturaleza debe ser DEBITO o CREDITO',
-      'naturaleza',
-    );
-  }
-
-  return { codigo, nombre, naturaleza: naturaleza ?? undefined };
+  // naturaleza goes through untouched: whether it is allowed depends on the
+  // level, which is a domain rule (null on a GRUPO is NATURALEZA_NO_PERMITIDA).
+  return { codigo, nombre, naturaleza };
 }
 
 function aRespuesta({ cuenta, naturaleza }: CuentaCreada) {
