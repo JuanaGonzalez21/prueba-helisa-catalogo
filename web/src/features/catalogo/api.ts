@@ -39,7 +39,7 @@ async function pedir<T>(ruta: string, opciones?: RequestInit): Promise<T> {
   } catch {
     throw new ErrorCatalogo({
       error: 'SIN_CONEXION',
-      mensaje: `No se pudo conectar con la API en ${base}`,
+      mensaje: `No se pudo conectar con la API en ${base}. Revisa que esté corriendo y que acepte este origen (CORS).`,
     })
   }
 
