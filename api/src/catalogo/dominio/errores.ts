@@ -3,7 +3,9 @@ export type TipoErrorDominio =
   | 'NOMBRE_INVALIDO'
   | 'NATURALEZA_INVALIDA'
   | 'NATURALEZA_REQUERIDA'
-  | 'NATURALEZA_NO_PERMITIDA';
+  | 'NATURALEZA_NO_PERMITIDA'
+  | 'CUENTA_DUPLICADA'
+  | 'PADRE_NO_EXISTE';
 
 export class ErrorDominio extends Error {
   readonly error: TipoErrorDominio;
