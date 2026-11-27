@@ -5,6 +5,8 @@ import { useCatalogo } from './features/catalogo/useCatalogo'
 /** Container: owns the state through useCatalogo; components only render. */
 function App() {
   const { arbol, cargando, error, crear, eliminar } = useCatalogo()
+  // An empty tree after a failed load means "unknown", not "no accounts".
+  const cargaFallida = error !== null && arbol.length === 0
 
   return (
     <main>
@@ -21,7 +23,7 @@ function App() {
       {cargando ? (
         <p>Cargando catálogo…</p>
       ) : (
-        <ArbolCuentas arbol={arbol} onEliminar={eliminar} />
+        !cargaFallida && <ArbolCuentas arbol={arbol} onEliminar={eliminar} />
       )}
     </main>
   )
