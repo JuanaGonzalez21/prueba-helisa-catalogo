@@ -5,7 +5,9 @@ export type TipoErrorDominio =
   | 'NATURALEZA_REQUERIDA'
   | 'NATURALEZA_NO_PERMITIDA'
   | 'CUENTA_DUPLICADA'
-  | 'PADRE_NO_EXISTE';
+  | 'PADRE_NO_EXISTE'
+  | 'CUENTA_NO_EXISTE'
+  | 'CUENTA_CON_HIJAS';
 
 export class ErrorDominio extends Error {
   readonly error: TipoErrorDominio;
