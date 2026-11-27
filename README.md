@@ -31,11 +31,13 @@ Abre http://localhost:5173. Arranca con el catálogo precargado:
 | `npm run build` | Compila los dos |
 | `npm run lint` | oxlint en los dos |
 
-**Si un puerto está ocupado**, la API toma `PORT`, acepta el origen de `WEB_ORIGIN` y el front busca la API en `VITE_API_URL`:
+**Si el 5173 está ocupado**, Vite salta solo al siguiente puerto y no hay que hacer nada: sin `WEB_ORIGIN`, la API acepta cualquier `http://localhost:<puerto>`. Para fijar un origen exacto (por ejemplo, fuera de desarrollo), define `WEB_ORIGIN`.
+
+**Si el 3000 está ocupado**, la API toma `PORT` y el front busca la API en `VITE_API_URL`:
 
 ```bash
-PORT=3011 WEB_ORIGIN=http://localhost:5181 VITE_API_URL=http://localhost:3011 \
-  npx concurrently "npm run start:dev --prefix api" "npm run dev --prefix web -- --port 5181"
+PORT=3011 VITE_API_URL=http://localhost:3011 \
+  npx concurrently "npm run start:dev --prefix api" "npm run dev --prefix web"
 ```
 
 ## Contrato de la API
