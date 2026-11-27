@@ -1,14 +1,14 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { CatalogoModule } from '../src/catalogo/catalogo.module.js';
+import { AppModule } from '../src/app.module.js';
 
 describe('API /cuentas', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const modulo = await Test.createTestingModule({
-      imports: [CatalogoModule],
+      imports: [AppModule],
     }).compile();
     app = modulo.createNestApplication();
     await app.init();
@@ -114,6 +114,30 @@ describe('API /cuentas', () => {
         error: 'PADRE_NO_EXISTE',
         mensaje: 'La cuenta padre 12 no existe',
         campo: 'codigo',
+      });
+    });
+  });
+
+  describe('errores fuera del dominio', () => {
+    it('responde un JSON mal escrito con la forma del contrato', async () => {
+      const { body } = await api()
+        .post('/cuentas')
+        .set('Content-Type', 'application/json')
+        .send('{mal')
+        .expect(400);
+
+      expect(body).toEqual({
+        error: 'SOLICITUD_INVALIDA',
+        mensaje: expect.any(String),
+      });
+    });
+
+    it('responde una ruta inexistente con la forma del contrato', async () => {
+      const { body } = await api().get('/no-existe').expect(404);
+
+      expect(body).toEqual({
+        error: 'RECURSO_NO_EXISTE',
+        mensaje: expect.any(String),
       });
     });
   });

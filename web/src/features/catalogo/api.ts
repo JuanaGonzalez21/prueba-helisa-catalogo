@@ -49,12 +49,17 @@ async function pedir<T>(ruta: string, opciones?: RequestInit): Promise<T> {
 }
 
 async function leerError(respuesta: Response): Promise<ErrorCatalogo> {
+  const generico: ErrorApi = {
+    error: 'ERROR_HTTP',
+    mensaje: `La API respondió con estado ${respuesta.status}`,
+  }
   try {
-    return new ErrorCatalogo((await respuesta.json()) as ErrorApi)
+    const cuerpo = (await respuesta.json()) as Partial<ErrorApi>
+    // Never trust the body shape: without a text mensaje the alert would be empty.
+    return new ErrorCatalogo(
+      typeof cuerpo.mensaje === 'string' ? (cuerpo as ErrorApi) : generico,
+    )
   } catch {
-    return new ErrorCatalogo({
-      error: 'ERROR_HTTP',
-      mensaje: `La API respondió con estado ${respuesta.status}`,
-    })
+    return new ErrorCatalogo(generico)
   }
 }
