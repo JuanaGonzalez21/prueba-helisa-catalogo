@@ -13,3 +13,71 @@ main {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+.formulario {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid #8884;
+  border-radius: 0.5rem;
+}
+
+.formulario h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.formulario small {
+  opacity: 0.7;
+}
+
+[aria-invalid='true'] {
+  outline: 2px solid #d33;
+}
+
+.error {
+  color: #d33;
+  margin: 0;
+}
+
+.arbol,
+.arbol ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.arbol {
+  padding-left: 0;
+}
+
+.nodo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.codigo {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+}
+
+.etiqueta {
+  font-size: 0.75rem;
+  padding: 0 0.4rem;
+  border: 1px solid #8886;
+  border-radius: 0.25rem;
+}
+
+.movimientos {
+  border-color: #2a7;
+  color: #2a7;
+}
