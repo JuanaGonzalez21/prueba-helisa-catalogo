@@ -83,7 +83,7 @@ api/src/catalogo/
 
 ### Pruebas
 
-- **TDD en el backend:** cada pieza empezó con su prueba fallando. Hay 60 pruebas unitarias y 14 e2e que verifican cada respuesta del contrato.
+- **TDD en el backend:** cada pieza empezó con su prueba fallando. Hay 74 pruebas unitarias y 14 e2e que verifican cada respuesta del contrato.
 - **Casos de uso sin mocks:** se prueban con el repositorio en memoria real, que es más simple y prueba la integración de verdad.
 
 ## Qué dejé afuera
