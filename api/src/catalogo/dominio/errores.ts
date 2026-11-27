@@ -1,4 +1,4 @@
-export type TipoErrorDominio = 'CODIGO_INVALIDO';
+export type TipoErrorDominio = 'CODIGO_INVALIDO' | 'NATURALEZA_INVALIDA';
 
 export class ErrorDominio extends Error {
   readonly error: TipoErrorDominio;
