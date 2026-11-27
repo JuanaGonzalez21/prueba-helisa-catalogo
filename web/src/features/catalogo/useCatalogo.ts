@@ -17,22 +17,31 @@ export function useCatalogo() {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  // The server computes inheritance and admiteMovimientos, so after every
-  // change the tree is reloaded instead of duplicating rules in the client.
-  const recargar = useCallback(async () => {
-    try {
-      setArbol(await obtenerArbol())
+  const aplicar = useCallback((resultado: ResultadoConsulta) => {
+    if (resultado.ok) {
+      setArbol(resultado.arbol)
       setError(null)
-    } catch (e) {
-      setError(aErrorFormulario(e).mensaje)
-    } finally {
-      setCargando(false)
+    } else {
+      setError(resultado.mensaje)
     }
+    setCargando(false)
   }, [])
 
+  // The server computes inheritance and admiteMovimientos, so after every
+  // change the tree is reloaded instead of duplicating rules in the client.
+  const recargar = async () => aplicar(await consultarArbol())
+
   useEffect(() => {
-    void recargar()
-  }, [recargar])
+    // Ignores a late response if the component unmounted (or StrictMode
+    // ran the effect twice), so stale data never overwrites the state.
+    let vigente = true
+    void consultarArbol().then((resultado) => {
+      if (vigente) aplicar(resultado)
+    })
+    return () => {
+      vigente = false
+    }
+  }, [aplicar])
 
   const crear = async (datos: NuevaCuenta): Promise<ErrorFormulario | null> => {
     try {
@@ -54,6 +63,18 @@ export function useCatalogo() {
   }
 
   return { arbol, cargando, error, crear, eliminar }
+}
+
+type ResultadoConsulta =
+  | { ok: true; arbol: Nodo[] }
+  | { ok: false; mensaje: string }
+
+async function consultarArbol(): Promise<ResultadoConsulta> {
+  try {
+    return { ok: true, arbol: await obtenerArbol() }
+  } catch (e) {
+    return { ok: false, mensaje: aErrorFormulario(e).mensaje }
+  }
 }
 
 function aErrorFormulario(e: unknown): ErrorFormulario {
