@@ -49,7 +49,7 @@ PORT=3011 VITE_API_URL=http://localhost:3011 \
 | `DELETE` | `/cuentas/:codigo` | `204` · `404` no existe · `409` tiene hijas |
 
 Nodo: `{ codigo, nombre, nivel, naturaleza, admiteMovimientos, hijas: [] }`.
-Error: `{ "error": "PADRE_NO_EXISTE", "mensaje": "La cuenta padre 12 no existe", "campo": "codigo" }`.
+Error: `{ "error": "PADRE_NO_EXISTE", "mensaje": "La cuenta padre 12 no existe", "campo": "codigo" }`. Los errores que no son del dominio (JSON mal escrito, cuerpo que no es objeto, ruta inexistente, fallo inesperado) usan la misma forma sin `campo`: `SOLICITUD_INVALIDA`, `RECURSO_NO_EXISTE`, `ERROR_INTERNO`.
 
 ## Decisiones
 
@@ -72,7 +72,7 @@ api/src/catalogo/
 - **La naturaleza solo se guarda en las clases.** Los descendientes la heredan y se calcula al armar el árbol, igual que `admiteMovimientos` (que es verdadero si no tiene hijas). Ningún dato derivado se guarda, así que no puede quedar desincronizado.
 - **`construirArbol` arma un Composite en una pasada.** Ordena por código, así cada padre llega antes que sus hijas porque su código es un prefijo de los de ellas.
 - **Errores de dominio sin códigos HTTP.** `ErrorDominio` lleva un tipo (`PADRE_NO_EXISTE`…) y el filtro de infraestructura lo traduce al status. El mapa usa `Record<TipoErrorDominio, HttpStatus>`, así que un tipo de error nuevo sin status no compila.
-- **Estricto con la entrada.** `" 11"` se rechaza (el recorte de espacios es solo para el nombre), igual que `"debito"` en minúsculas o un código enviado como número.
+- **Estricto con la entrada.** `" 11"` se rechaza (el recorte de espacios es solo para el nombre), igual que `"debito"` en minúsculas, un código enviado como número o `"naturaleza": null` en una cuenta que no es clase (enviar el campo cuenta como enviarlo, aunque sea `null`).
 
 ### Front
 
@@ -83,7 +83,7 @@ api/src/catalogo/
 
 ### Pruebas
 
-- **TDD en el backend:** cada pieza empezó con su prueba fallando. Hay 74 pruebas unitarias y 14 e2e que verifican cada respuesta del contrato.
+- **TDD en el backend:** cada pieza empezó con su prueba fallando. Hay 80 pruebas unitarias y 20 e2e que verifican cada respuesta del contrato.
 - **Casos de uso sin mocks:** se prueban con el repositorio en memoria real, que es más simple y prueba la integración de verdad.
 
 ## Qué dejé afuera
