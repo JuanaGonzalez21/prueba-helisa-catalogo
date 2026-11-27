@@ -25,6 +25,15 @@ describe('Cuenta', () => {
     expect(cuenta.nombre).toBe('Disponible');
   });
 
+  it.each(['Caja    general', '  Caja \t\n general  '])(
+    'reduce los espacios internos repetidos de "%s"',
+    (nombre) => {
+      expect(Cuenta.crear({ codigo: '1105', nombre }).nombre).toBe(
+        'Caja general',
+      );
+    },
+  );
+
   it.each(['', '   '])('rechaza el nombre vacío "%s"', (nombre) => {
     expect(() => Cuenta.crear({ codigo: '11', nombre })).toThrow(
       expect.objectContaining({ error: 'NOMBRE_INVALIDO', campo: 'nombre' }),

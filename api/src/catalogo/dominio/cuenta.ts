@@ -26,7 +26,7 @@ export class Cuenta {
   }
 
   private static validarNombre(nombre: string): string {
-    const limpio = nombre.trim();
+    const limpio = nombre.trim().replace(/\s+/g, ' ');
     if (limpio === '') {
       throw new ErrorDominio(
         'NOMBRE_INVALIDO',
