@@ -1,5 +1,3 @@
-Crea CLAUDE.md en la raíz con este contenido exacto y no hagas nada más:
-
 # Prueba técnica Helisa: catálogo de cuentas (PUC)
 
 ## Cómo trabajar conmigo
