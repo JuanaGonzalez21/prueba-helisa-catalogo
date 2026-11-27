@@ -92,7 +92,6 @@ api/src/catalogo/
 - **Pruebas del front:** no hay librería de testing instalada y la consigna pedía no sumar librerías. Lo verifiqué a mano en el navegador: árbol, 422 con su mensaje, creación y eliminación.
 - **Editar cuentas**, confirmar antes de eliminar, buscar o colapsar ramas del árbol.
 - **Documentación OpenAPI/Swagger y class-validator**, excluidos a propósito. El cuerpo del POST se valida a mano en el controller.
-- **Naturaleza en la respuesta del POST:** devuelve la naturaleza propia (`null` si no es clase). La heredada se ve en `GET /cuentas`, que el front recarga.
 
 ## Qué haría con más tiempo
 

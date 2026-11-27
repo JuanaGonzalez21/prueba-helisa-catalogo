@@ -28,6 +28,14 @@ describe('CodigoCuenta', () => {
     expect(CodigoCuenta.crear('1').padre).toBeNull();
   });
 
+  it.each([
+    ['110505', '1'],
+    ['2105', '2'],
+    ['3', '3'],
+  ])('la clase de %s es %s', (valor, clase) => {
+    expect(CodigoCuenta.crear(valor).clase.valor).toBe(clase);
+  });
+
   it.each(['', '123', '12345', '1234567'])(
     'rechaza la longitud inválida de "%s"',
     (valor) => {

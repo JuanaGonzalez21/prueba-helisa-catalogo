@@ -45,6 +45,13 @@ export class CodigoCuenta {
     return new CodigoCuenta(valor, nivel);
   }
 
+  /** The class is always the first digit: 110505 belongs to class 1. */
+  get clase(): CodigoCuenta {
+    return this.nivel === 'CLASE'
+      ? this
+      : CodigoCuenta.crear(this.valor.slice(0, 1));
+  }
+
   get padre(): CodigoCuenta | null {
     const longitud = LONGITUD_PADRE[this.nivel];
     return longitud === null

@@ -46,10 +46,11 @@ describe('API /cuentas', () => {
         .send({ codigo: '110515', nombre: '  Caja auxiliar ' })
         .expect(201);
 
-      expect(body).toMatchObject({
+      expect(body).toEqual({
         codigo: '110515',
         nombre: 'Caja auxiliar',
         nivel: 'SUBCUENTA',
+        naturaleza: 'DEBITO',
       });
       const arbol = await api().get('/cuentas');
       expect(

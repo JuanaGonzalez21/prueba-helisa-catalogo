@@ -10,7 +10,7 @@ describe('CrearCuentaCasoUso', () => {
   it('crea una cuenta cuyo padre existe', () => {
     const { repositorio, crearCuenta } = preparar();
 
-    const cuenta = crearCuenta.ejecutar({
+    const { cuenta } = crearCuenta.ejecutar({
       codigo: '110515',
       nombre: 'Caja auxiliar',
     });
@@ -19,15 +19,27 @@ describe('CrearCuentaCasoUso', () => {
     expect(repositorio.buscar('110515')).toBe(cuenta);
   });
 
-  it('crea una clase nueva sin padre', () => {
+  it('devuelve la naturaleza heredada de la clase', () => {
+    const { crearCuenta } = preparar();
+
+    const { naturaleza } = crearCuenta.ejecutar({
+      codigo: '110515',
+      nombre: 'Caja auxiliar',
+    });
+
+    expect(naturaleza).toBe('DEBITO');
+  });
+
+  it('crea una clase nueva sin padre con su propia naturaleza', () => {
     const { repositorio, crearCuenta } = preparar();
 
-    crearCuenta.ejecutar({
+    const { naturaleza } = crearCuenta.ejecutar({
       codigo: '3',
       nombre: 'Patrimonio',
       naturaleza: 'CREDITO',
     });
 
+    expect(naturaleza).toBe('CREDITO');
     expect(repositorio.buscar('3')?.naturaleza).toBe('CREDITO');
   });
 

@@ -9,11 +9,14 @@ import {
   Post,
   UseFilters,
 } from '@nestjs/common';
-import { CrearCuentaCasoUso } from '../../aplicacion/crear-cuenta.caso-uso.js';
+import {
+  type CuentaCreada,
+  CrearCuentaCasoUso,
+} from '../../aplicacion/crear-cuenta.caso-uso.js';
 import { EliminarCuentaCasoUso } from '../../aplicacion/eliminar-cuenta.caso-uso.js';
 import { ObtenerArbolCasoUso } from '../../aplicacion/obtener-arbol.caso-uso.js';
 import type { NodoCuenta } from '../../dominio/construir-arbol.js';
-import type { Cuenta, DatosCuenta } from '../../dominio/cuenta.js';
+import type { DatosCuenta } from '../../dominio/cuenta.js';
 import { ErrorDominio } from '../../dominio/errores.js';
 import { FiltroErroresDominio } from './filtro-errores-dominio.js';
 
@@ -78,11 +81,11 @@ function leerDatosCuenta(cuerpo: unknown): DatosCuenta {
   return { codigo, nombre, naturaleza: naturaleza ?? undefined };
 }
 
-function aRespuesta(cuenta: Cuenta) {
+function aRespuesta({ cuenta, naturaleza }: CuentaCreada) {
   return {
     codigo: cuenta.codigo.valor,
     nombre: cuenta.nombre,
     nivel: cuenta.codigo.nivel,
-    naturaleza: cuenta.naturaleza,
+    naturaleza,
   };
 }
